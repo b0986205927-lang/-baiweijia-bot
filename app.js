@@ -68,7 +68,7 @@ function getCartSummary(userId) {
   };
 }
 
-function sendMenuFlex(replyToken) {
+function sendMenuFlex(replyToken, activeClient) {
   const itemBoxes = menuDB.map(function (m) {
     return {
       type: 'box',
@@ -106,7 +106,7 @@ function sendMenuFlex(replyToken) {
     };
   });
 
-  return client.replyMessage(replyToken, {
+   return activeClient.replyMessage(replyToken, {
     type: 'flex',
     altText: '新樂百貨商品目錄',
     contents: {
@@ -472,7 +472,7 @@ async function handleEvent(event) {
     const action = params.get('action');
 
     if (action === 'open_menu') {
-      return sendMenuFlex(event.replyToken);
+      return activeClient.replyMessage(event.replyToken, {
     }
 
     if (action === 'add_item') {
@@ -667,6 +667,7 @@ async function handleEvent(event) {
 
     if (userText === '我要選購' || userText === '我要點餐' || userText === '商品目錄') {
       return sendMenuFlex(event.replyToken, activeClient);
+
     }
 
     if (userText === '購物車') {
