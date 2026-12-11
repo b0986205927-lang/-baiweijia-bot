@@ -473,7 +473,10 @@ async function handleEvent(event) {
 
     if (action === 'open_menu') {
       return activeClient.replyMessage(event.replyToken, {
-    }
+    type: 'text',
+            text: '請輸入「我要點餐」查看菜單！'
+          });
+        }
 
     if (action === 'add_item') {
       const itemId = params.get('item_id');
