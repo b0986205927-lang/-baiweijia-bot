@@ -670,11 +670,12 @@ async function handleEvent(event) {
     }
 
     if (userText === '購物車') {
-      return sendCartFlex(event.replyToken, userId, '目前購物車');
+      return sendCartFlex(event.replyToken, userId, '目前購物車',activeClient);
     }
 
     if (userText === '去結帳' || userText === '結帳') {
-      return sendPickupTimeFlex(event.replyToken, userId);
+      return sendPickupTimeFlex(event.replyToken, userId,activeClient);
+
     }
 
     if (userText === '查詢訂單') {
