@@ -666,7 +666,7 @@ async function handleEvent(event) {
     }
 
     if (userText === '我要選購' || userText === '我要點餐' || userText === '商品目錄') {
-      return sendMenuFlex(event.replyToken);
+      return sendMenuFlex(event.replyToken, activeClient);
     }
 
     if (userText === '購物車') {
