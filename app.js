@@ -68,7 +68,7 @@ function getCartSummary(userId) {
   };
 }
 
-function sendMenuFlex(replyToken, activeClient) {
+function sendMenuFlex(replyToken, client) {
   const itemBoxes = menuDB.map(function (m) {
     return {
       type: 'box',
@@ -106,7 +106,7 @@ function sendMenuFlex(replyToken, activeClient) {
     };
   });
 
-   return activeClient.replyMessage(replyToken, {
+   return client.replyMessage(replyToken, {
     type: 'flex',
     altText: '新樂百貨商品目錄',
     contents: {
@@ -472,7 +472,7 @@ async function handleEvent(event) {
     const action = params.get('action');
 
     if (action === 'open_menu') {
-      return activeClient.replyMessage(event.replyToken, {
+      return client.replyMessage(event.replyToken, {
     type: 'text',
             text: '請輸入「我要點餐」查看菜單！'
           });
@@ -669,16 +669,16 @@ async function handleEvent(event) {
     }
 
     if (userText === '我要選購' || userText === '我要點餐' || userText === '商品目錄') {
-      return sendMenuFlex(event.replyToken, activeClient);
+      return sendMenuFlex(event.replyToken,client );
 
     }
 
     if (userText === '購物車') {
-      return sendCartFlex(event.replyToken, userId, '目前購物車',activeClient);
+      return sendCartFlex(event.replyToken, userId, '目前購物車',client);
     }
 
     if (userText === '去結帳' || userText === '結帳') {
-      return sendPickupTimeFlex(event.replyToken, userId,activeClient);
+      return sendPickupTimeFlex(event.replyToken, userId,client);
 
     }
 
